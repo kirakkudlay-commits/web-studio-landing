@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Archivo', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-pixel: 'Pixelify Sans', monospace;
+
+  --color-ink: #060403;
+  --color-ink-soft: #0c0807;
+  --color-orange: #f26b1d;
+  --color-orange-bright: #ff7a1a;
+  --color-orange-deep: #c2470a;
+  --color-cream: #f6ede4;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  /* Frosted-glass cards over the hero image */
+  .glass {
+    background: linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.16),
+      rgba(255, 255, 255, 0.04)
+    );
+    backdrop-filter: blur(18px) saturate(120%);
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .glass-dark {
+    background: linear-gradient(
+      150deg,
+      rgba(20, 12, 8, 0.55),
+      rgba(10, 6, 4, 0.35)
+    );
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Radial warm glow behind the hero figure */
+  .hero-glow {
+    background:
+      radial-gradient(
+        70% 80% at 62% 42%,
+        rgba(255, 150, 60, 0.55) 0%,
+        rgba(220, 90, 20, 0.35) 35%,
+        rgba(120, 45, 12, 0.15) 60%,
+        rgba(6, 4, 3, 0) 80%
+      ),
+      linear-gradient(115deg, #d9530f 0%, #b5430b 38%, #5e2408 72%, #1c0d05 100%);
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+::selection {
+  background: var(--color-orange);
+  color: #fff;
+}
